@@ -1,11 +1,81 @@
-opencv-python
-matplotlib
-scikit-image
+# ==========================================================================
+# CV Lab Exam requirements (Lab 07 + Lab 08 + Lab 09)
+# Python 3.10 - 3.12 recommended (mediapipe / tensorflow ke liye safe range)
+# ==========================================================================
+#
+# ---------- VIRTUAL ENVIRONMENT BANANE KE COMMANDS ----------
+# (Ye comments hain; commands terminal / VS Code terminal mein chalao)
+#
+# --- Windows (PowerShell / CMD) ---
+#   python -m venv cvlab_env
+#   cvlab_env\Scripts\activate
+#   python -m pip install --upgrade pip
+#   pip install -r requirements.txt
+#   python -m ipykernel install --user --name cvlab_env --display-name "CV Lab (venv)"
+#
+# --- Linux / macOS ---
+#   python3 -m venv cvlab_env
+#   source cvlab_env/bin/activate
+#   python -m pip install --upgrade pip
+#   pip install -r requirements.txt
+#   python -m ipykernel install --user --name cvlab_env --display-name "CV Lab (venv)"
+#
+# Agar PowerShell mein activate par "running scripts is disabled" error aaye:
+#   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+#
+# VS Code mein: notebook kholo -> upar right "Select Kernel" ->
+#   "CV Lab (venv)" ya "cvlab_env" select karo.
+# venv se bahar aane ke liye:  deactivate
+# ==========================================================================
+
+# ---------- Jupyter / VS Code notebook support ----------
+ipykernel
+jupyter
+notebook
+
+# ---------- Core libraries (common in all labs) ----------
 numpy
 pandas
-PyWavelets
-opencv-contrib-python
-pathlib
+matplotlib
 scipy
-math
-os
+pillow
+scikit-image
+PyWavelets
+scikit-learn
+
+# ---------- OpenCV ----------
+# NOTE: opencv-python aur opencv-contrib-python DONO ek saath install NAHI karne
+# chahiye (dono "cv2" module dete hain, conflict hota hai).
+# opencv-contrib-python = opencv-python + extra modules (Selective Search /
+# cv2.ximgproc, Lab 08 R-CNN task ke liye zaroori), isliye sirf ye rakha hai.
+opencv-contrib-python
+# opencv-python          # <- sirf tab uncomment karo jab contrib na chahiye
+
+# ---------- Lab 07: 3D reconstruction visualization (Open3D) ----------
+open3d
+
+# ---------- Lab 08: Faster R-CNN (keras-frcnn repo) + R-CNN task ----------
+h5py
+tensorflow
+keras
+# R-CNN task (Selective Search + ResNet18 features + SVM)
+torch
+torchvision
+
+# ---------- Lab 09: YOLO / SSD / RetinaNet / Pose ----------
+ultralytics          # YOLO (yolov8n.pt, yolov8n-pose.pt)
+mediapipe            # manual wala pose estimation (mp.solutions.pose)
+
+# ---------- Built-in Python modules (pip se install NAHI hote) ----------
+# os, math, glob, pathlib, subprocess, time, random, xml.etree.ElementTree
+# -> ye Python ke saath pehle se aate hain. PyPI par "pathlib" aur "math"
+#    naam ke packages purane/alag cheezein hain, unhe install karne se
+#    problems aa sakte hain, isliye yahan jaan boojh kar comment hain:
+# pathlib
+# math
+# os
+
+# ---------- Non-pip cheezein (alag se download karni hain) ----------
+# 1) COLMAP (Lab 07): https://demuc.de/colmap/  (Windows: C:\COLMAP\COLMAP.bat)
+# 2) keras-frcnn repo (Lab 08): git clone https://github.com/kbardool/keras-frcnn.git
+# 3) Pretrained models (YOLO, SSD, RetinaNet, ResNet18): download_models.py chalao
